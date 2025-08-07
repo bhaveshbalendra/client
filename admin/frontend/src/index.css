@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Custom styles for the content editor */
+.content-editor {
+  min-height: 400px !important;
+}
+
+.content-editor .ql-editor {
+  min-height: 350px !important;
+  font-size: 16px;
+  line-height: 1.6;
+  height: auto !important;
+  overflow-y: visible !important;
+}
+
+.content-editor .ql-container {
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+  border: 1px solid #d1d5db;
+  height: auto !important;
+}
+
+.content-editor .ql-toolbar {
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+  border: 1px solid #d1d5db;
+  border-bottom: none;
+}
+
+.content-editor .ql-editor:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* Auto-expand the editor as content grows */
+.content-editor .ql-editor {
+  height: auto !important;
+  overflow-y: visible !important;
+}
+
+/* Ensure the editor container grows with content */
+.content-editor {
+  height: auto !important;
+}
+
+/* Remove fixed height constraints */
+.ql-container.ql-snow {
+  height: auto !important;
+}
+
+.ql-editor.ql-blank::before {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* Additional styles for better expansion */
+.ql-editor p {
+  margin-bottom: 1em;
+}
+
+.ql-editor h1,
+.ql-editor h2,
+.ql-editor h3 {
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+}
+
+.ql-editor ul,
+.ql-editor ol {
+  margin-bottom: 1em;
+  padding-left: 2em;
+}

@@ -1,0 +1,372 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Apple-inspired CSS variables */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+
+    --primary: 210 100% 47%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 100% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+
+    --accent: 210 100% 98%;
+    --accent-foreground: 210 100% 47%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 210 100% 47%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 9%;
+    --sidebar-primary: 210 100% 47%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 100% 98%;
+    --sidebar-accent-foreground: 210 100% 47%;
+    --sidebar-border: 0 0% 89.8%;
+    --sidebar-ring: 210 100% 47%;
+
+    /* Apple color variables */
+    --apple-blue: 210 100% 47%;
+    --apple-darkblue: 210 100% 40%;
+  }
+
+  .dark {
+    --background: 0 0% 9%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 210 100% 50%;
+    --primary-foreground: 0 0% 9%;
+
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+
+    --accent: 210 100% 16%;
+    --accent-foreground: 210 100% 50%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 210 100% 50%;
+
+    --sidebar-background: 0 0% 9%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 210 100% 50%;
+    --sidebar-primary-foreground: 0 0% 9%;
+    --sidebar-accent: 0 0% 14.9%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 14.9%;
+    --sidebar-ring: 210 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-display: swap;
+  }
+
+  /* Ensure consistent font rendering across platforms */
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+@layer components {
+  /* Apple-inspired styling components */
+  .hero-gradient {
+    background: linear-gradient(135deg, #f5f5f7 0%, #e5e5e7 100%);
+  }
+
+  .container-custom {
+    @apply px-4 mx-auto max-w-7xl sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 font-medium text-white transition-colors rounded-lg bg-apple-blue hover:bg-apple-darkblue;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 font-medium transition-colors border rounded-lg text-apple-blue border-apple-blue/20 hover:bg-apple-blue/5;
+  }
+
+  .card-humanized {
+    @apply rounded-xl shadow-sm transition-all duration-300 hover:shadow-md border border-gray-200;
+  }
+
+  .input-humanized {
+    @apply rounded-lg border-gray-300 focus:ring-2 focus:ring-apple-blue focus:border-transparent transition-all duration-200;
+  }
+
+  .btn-humanized {
+    @apply rounded-lg transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-apple-blue;
+  }
+
+  .link-humanized {
+    @apply text-apple-blue hover:text-apple-darkblue transition-colors duration-200 underline-offset-2 hover:underline;
+  }
+
+  /* Universal font rendering improvements */
+  .font-smooth {
+    font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  .font-crisp {
+    font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  }
+
+  /* Ensure consistent rendering for headings and important text */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  /* Improve button text rendering */
+  button,
+  .btn-primary,
+  .btn-secondary {
+    font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+  }
+
+  /* Improve input text rendering */
+  input,
+  textarea,
+  select {
+    font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+    font-weight: 400;
+  }
+
+  /* Ensure navigation elements use Roboto */
+  nav,
+  .navigation-menu,
+  .dropdown-menu,
+  .navigation-menu-trigger,
+  .navigation-menu-content {
+    font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+  }
+
+  /* Apple-inspired card styling */
+  .apple-card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300;
+  }
+
+  /* Updated service card styling */
+  .service-card {
+    @apply p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-300 border border-apple-gray-200;
+  }
+
+  .service-card-header {
+    @apply flex items-center mb-4;
+  }
+
+  .service-icon-container {
+    @apply p-3 rounded-full bg-accent text-primary mr-4;
+  }
+
+  .service-title {
+    @apply text-xl font-bold text-gray-800;
+  }
+
+  .service-description {
+    @apply text-gray-600 mb-4;
+  }
+
+  .service-features {
+    @apply space-y-2 mb-4;
+  }
+
+  .service-feature-item {
+    @apply flex items-start;
+  }
+
+  .service-feature-icon {
+    @apply text-primary w-5 h-5 mr-2 mt-1 flex-shrink-0;
+  }
+
+  .service-cta {
+    @apply mt-6 text-center;
+  }
+
+  .lead-form {
+    @apply p-6 bg-accent rounded-xl border border-gray-100 shadow-sm;
+  }
+
+  .lead-form-title {
+    @apply text-xl font-bold text-gray-800 mb-4;
+  }
+
+  .lead-form-subtitle {
+    @apply text-gray-600 mb-6;
+  }
+
+  .form-field {
+    @apply mb-4;
+  }
+
+  /* Enhanced Services Dropdown Styling */
+  .services-dropdown-container {
+    @apply relative z-[999];
+  }
+
+  .find-lawyer-dropdown-container {
+    @apply relative z-[999];
+  }
+
+  .services-mega-dropdown {
+    @apply bg-white border border-apple-gray-200 shadow-xl rounded-lg overflow-hidden max-h-[80vh] overflow-y-auto w-[95vw] max-w-[1200px];
+  }
+
+  .services-mega-dropdown-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-0 p-4;
+  }
+
+  .service-category-container {
+    @apply p-4 border-b border-gray-100 md:border-r md:border-b-0 last:border-r-0 last:border-b-0;
+  }
+
+  .service-category-title {
+    @apply text-lg font-medium text-primary border-b pb-2 mb-3;
+  }
+
+  .service-items-list {
+    @apply space-y-2;
+  }
+
+  .service-item-link {
+    @apply flex items-start p-2 rounded-md hover:bg-slate-50 transition-all duration-150;
+  }
+
+  .service-item-link {
+    @apply flex items-start;
+    @apply hover:bg-slate-50;
+  }
+
+  .service-item-icon {
+    @apply flex-shrink-0 w-5 h-5 mt-0.5 text-primary;
+  }
+
+  .service-item-content {
+    @apply ml-3 flex-1 min-w-0;
+  }
+
+  .service-item-title {
+    @apply text-sm font-medium text-gray-900 transition-colors truncate;
+  }
+
+  .group:hover .service-item-title {
+    @apply text-primary;
+  }
+
+  .service-item-description {
+    @apply text-xs text-gray-500 line-clamp-2;
+  }
+
+  /* Apple-style glass morphism */
+  .glass-morphism {
+    @apply backdrop-blur-xl bg-white/80 border border-white/20 shadow-sm;
+  }
+
+  /* Find Lawyer Dropdown Styling */
+  .find-lawyer-mega-dropdown {
+    @apply bg-white border border-apple-gray-200 shadow-xl rounded-lg overflow-hidden max-h-[80vh] overflow-y-auto w-[95vw] max-w-[1200px];
+  }
+
+  .find-lawyer-mega-dropdown-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-0 p-4;
+  }
+
+  .lawyer-category-container {
+    @apply p-4 border-b border-gray-100 md:border-r md:border-b-0 last:border-r-0 last:border-b-0;
+  }
+
+  .lawyer-category-title {
+    @apply text-lg font-medium text-primary border-b pb-2 mb-3 text-blue-600;
+  }
+
+  .lawyer-items-list {
+    @apply space-y-2;
+  }
+
+  .lawyer-item-link {
+    @apply block text-sm text-gray-700 hover:text-primary transition-colors duration-150 py-1;
+  }
+
+  .talk-to-lawyer-container {
+    @apply p-4 border-b border-gray-100 md:border-r md:border-b-0 last:border-r-0 last:border-b-0;
+  }
+
+  .talk-to-lawyer-content {
+    @apply text-center;
+  }
+
+  .talk-to-lawyer-question {
+    @apply text-sm text-gray-700 mb-4;
+  }
+
+  .talk-to-lawyer-button {
+    @apply bg-white border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all duration-300 rounded-full px-6 py-2 text-sm font-medium;
+  }
+}

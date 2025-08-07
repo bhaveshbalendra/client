@@ -1,0 +1,34 @@
+[
+  {
+    "id": "8658d65e-10eb-408c-bbd6-e08e6c2cab5f",
+    "title": "Mr Chandan",
+    "excerpt": "mr chandan is greate",
+    "author": "Bhavesh",
+    "category": "Marketing",
+    "tags": [],
+    "status": "published",
+    "featured": false,
+    "createdAt": "2025-08-07T10:01:07.754Z",
+    "updatedAt": "2025-08-07T10:01:07.754Z",
+    "images": [
+      {
+        "filename": "1754560867752-0.png",
+        "originalName": "Screenshot 2025-08-04 164750.png",
+        "path": "/blogs/8658d65e-10eb-408c-bbd6-e08e6c2cab5f/images/1754560867752-0.png"
+      }
+    ]
+  },
+  {
+    "id": "b95ba088-3ef1-41f2-8826-ef12a19f539b",
+    "title": "fadf 2",
+    "excerpt": "dfasfasd",
+    "author": "Admin",
+    "category": "General",
+    "tags": [],
+    "status": "published",
+    "featured": false,
+    "createdAt": "2025-08-07T08:39:20.511Z",
+    "updatedAt": "2025-08-07T08:39:20.511Z",
+    "images": []
+  }
+]
